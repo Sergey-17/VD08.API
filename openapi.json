@@ -1,0 +1,466 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+      "title": "QuoteSlate API",
+      "version": "1.0.0",
+      "description": "API for fetching inspirational quotes.",
+      "termsOfService": "https://quoteslate.vercel.app/terms",
+      "contact": {
+        "name": "API Support",
+        "email": "support@quoteslate.app",
+        "url": "https://quoteslate.vercel.app/support"
+      },
+      "license": {
+        "name": "MIT",
+        "url": "https://opensource.org/licenses/MIT"
+      }
+    },
+    "servers": [
+      {
+        "url": "https://quoteslate.vercel.app",
+        "description": "Production server"
+      },
+      {
+        "url": "https://staging.quoteslate.vercel.app",
+        "description": "Staging server"
+      }
+    ],
+    "tags": [
+      {
+        "name": "Quotes",
+        "description": "Operations related to inspirational quotes"
+      },
+      {
+        "name": "Authors", 
+        "description": "Authors directory and metadata"
+      },
+      {
+        "name": "Tags",
+        "description": "Available tags for quote categorization"
+      }
+    ],
+    "paths": {
+      "/api/quotes/random": {
+        "get": {
+          "operationId": "getRandomQuotes",
+          "tags": ["Quotes"],
+          "summary": "Retrieve random quotes",
+          "description": "Fetches one or more random inspirational quotes with optional filtering by length, tags, and authors.",
+          "parameters": [
+            {
+              "name": "maxLength",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "example": 120,
+              "description": "Upper bound on the quote length (in characters)"
+            },
+            {
+              "name": "minLength",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "example": 40,
+              "description": "Lower bound on the quote length (in characters)"
+            },
+            {
+              "name": "tags",
+              "in": "query",
+              "schema": {
+                "type": "string"
+              },
+              "style": "form",
+              "explode": false,
+              "example": "life,inspiration",
+              "description": "Comma-separated list of tags to filter by (CSV format)"
+            },
+            {
+              "name": "authors",
+              "in": "query",
+              "schema": {
+                "type": "string"
+              },
+              "style": "form",
+              "explode": false,
+              "example": "Mark Twain,Oscar Wilde",
+              "description": "Comma-separated list of authors to filter by (CSV format)"
+            },
+            {
+              "name": "count",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 50,
+                "default": 1
+              },
+              "example": 5,
+              "description": "Number of quotes to return (default: 1)"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successfully retrieved quote(s)",
+              "headers": {
+                "X-RateLimit-Limit": {
+                  "description": "The number of allowed requests in the current period",
+                  "schema": {
+                    "type": "integer",
+                    "example": 1000
+                  }
+                },
+                "X-RateLimit-Remaining": {
+                  "description": "The number of remaining requests in the current period",
+                  "schema": {
+                    "type": "integer",
+                    "example": 999
+                  }
+                },
+                "X-RateLimit-Reset": {
+                  "description": "The time at which the current rate limit window resets in UTC epoch seconds",
+                  "schema": {
+                    "type": "integer",
+                    "example": 1609459200
+                  }
+                }
+              },
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/Quote"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/Quote"
+                        }
+                      }
+                    ]
+                  },
+                  "examples": {
+                    "single_quote": {
+                      "summary": "Single quote response",
+                      "value": {
+                        "id": 123,
+                        "quote": "Be yourself; everyone else is already taken.",
+                        "author": "Oscar Wilde",
+                        "length": 56,
+                        "tags": ["inspiration", "life"]
+                      }
+                    },
+                    "multiple_quotes": {
+                      "summary": "Multiple quotes response",
+                      "value": [
+                        {
+                          "id": 123,
+                          "quote": "Be yourself; everyone else is already taken.",
+                          "author": "Oscar Wilde",
+                          "length": 56,
+                          "tags": ["inspiration", "life"]
+                        },
+                        {
+                          "id": 124,
+                          "quote": "The only way to do great work is to love what you do.",
+                          "author": "Steve Jobs",
+                          "length": 60,
+                          "tags": ["work", "passion"]
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Bad Request - Invalid parameters",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  },
+                  "example": {
+                    "code": "INVALID_PARAMETER",
+                    "message": "Parameter 'count' must be between 1 and 50.",
+                    "details": {
+                      "parameter": "count",
+                      "value": 100,
+                      "constraint": "maximum 50"
+                    }
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not Found - No quotes match the specified criteria",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  },
+                  "example": {
+                    "code": "NO_QUOTES_FOUND",
+                    "message": "No quotes found matching the specified criteria.",
+                    "details": {
+                      "filters": {
+                        "tags": ["nonexistent-tag"],
+                        "authors": ["Unknown Author"]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "429": {
+              "description": "Too Many Requests - Rate limit exceeded",
+              "headers": {
+                "Retry-After": {
+                  "description": "Number of seconds to wait before retrying",
+                  "schema": {
+                    "type": "integer",
+                    "example": 60
+                  }
+                }
+              },
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  },
+                  "example": {
+                    "code": "RATE_LIMIT_EXCEEDED",
+                    "message": "Rate limit exceeded. Please try again later.",
+                    "details": {
+                      "retryAfter": 60,
+                      "limit": 1000,
+                      "resetTime": "2024-01-01T00:00:00Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/authors": {
+        "get": {
+          "operationId": "listAuthors",
+          "tags": ["Authors"],
+          "summary": "List available authors",
+          "description": "Retrieves a mapping of all available authors to their quote counts.",
+          "responses": {
+            "200": {
+              "description": "Successfully retrieved authors list",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AuthorsSummary"
+                  },
+                  "example": {
+                    "Oscar Wilde": 15,
+                    "Mark Twain": 12,
+                    "Steve Jobs": 8,
+                    "Albert Einstein": 20,
+                    "Maya Angelou": 18
+                  }
+                }
+              }
+            },
+            "405": {
+              "description": "Method Not Allowed",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  },
+                  "example": {
+                    "code": "METHOD_NOT_ALLOWED",
+                    "message": "Only GET method is allowed for this endpoint.",
+                    "details": {
+                      "allowedMethods": ["GET"],
+                      "receivedMethod": "POST"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/tags": {
+        "get": {
+          "operationId": "listTags",
+          "tags": ["Tags"],
+          "summary": "List available tags",
+          "description": "Retrieves all available tags used for categorizing quotes.",
+          "responses": {
+            "200": {
+              "description": "Successfully retrieved tags list",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Tag"
+                    }
+                  },
+                  "example": [
+                    "inspiration",
+                    "life",
+                    "work",
+                    "passion",
+                    "success",
+                    "motivation",
+                    "wisdom",
+                    "humor",
+                    "love",
+                    "friendship"
+                  ]
+                }
+              }
+            },
+            "405": {
+              "description": "Method Not Allowed",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  },
+                  "example": {
+                    "code": "METHOD_NOT_ALLOWED",
+                    "message": "Only GET method is allowed for this endpoint.",
+                    "details": {
+                      "allowedMethods": ["GET"],
+                      "receivedMethod": "POST"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "Quote": {
+          "type": "object",
+          "required": [
+            "id",
+            "quote",
+            "author",
+            "length",
+            "tags"
+          ],
+          "properties": {
+            "id": {
+              "type": "integer",
+              "description": "Unique identifier for the quote",
+              "example": 123,
+              "minimum": 1
+            },
+            "quote": {
+              "type": "string",
+              "description": "The inspirational quote text",
+              "example": "Be yourself; everyone else is already taken.",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "author": {
+              "type": "string",
+              "description": "The author of the quote",
+              "example": "Oscar Wilde",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "length": {
+              "type": "integer",
+              "description": "Character count of the quote",
+              "example": 56,
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "tags": {
+              "type": "array",
+              "description": "Categories associated with the quote",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 50
+              },
+              "minItems": 0,
+              "maxItems": 10,
+              "example": ["inspiration", "life"]
+            }
+          }
+        },
+        "Error": {
+          "type": "object",
+          "required": [
+            "code",
+            "message"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Machine-readable error code",
+              "example": "INVALID_PARAMETER",
+              "enum": [
+                "INVALID_PARAMETER",
+                "NO_QUOTES_FOUND",
+                "RATE_LIMIT_EXCEEDED",
+                "METHOD_NOT_ALLOWED",
+                "INTERNAL_SERVER_ERROR"
+              ]
+            },
+            "message": {
+              "type": "string",
+              "description": "Human-readable error message",
+              "example": "Parameter 'count' must be between 1 and 50.",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "details": {
+              "type": "object",
+              "description": "Additional error context and debugging information",
+              "additionalProperties": true,
+              "example": {
+                "parameter": "count",
+                "value": 100,
+                "constraint": "maximum 50"
+              }
+            }
+          }
+        },
+        "AuthorsSummary": {
+          "type": "object",
+          "description": "Mapping of author names to their quote counts",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Number of quotes by this author"
+          },
+          "example": {
+            "Oscar Wilde": 15,
+            "Mark Twain": 12,
+            "Steve Jobs": 8
+          }
+        },
+        "Tag": {
+          "type": "string",
+          "description": "A tag used for categorizing quotes",
+          "minLength": 1,
+          "maxLength": 50,
+          "pattern": "^[a-z0-9-]+$",
+          "example": "inspiration"
+        }
+      }
+    }
+  }

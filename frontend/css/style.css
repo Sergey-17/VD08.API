@@ -1,0 +1,535 @@
+/* Custom styles for QuoteSlate Frontend */
+
+:root {
+    --primary-color: #0d6efd;
+    --secondary-color: #6c757d;
+    --success-color: #198754;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #0dcaf0;
+    --light-color: #f8f9fa;
+    --dark-color: #212529;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* Navigation */
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.navbar-nav .nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Cards */
+.card {
+    border: none;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+/* Quote Cards */
+.quote-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.quote-card::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    font-size: 4rem;
+    opacity: 0.3;
+    font-family: serif;
+}
+
+.quote-card::after {
+    content: '"';
+    position: absolute;
+    bottom: -10px;
+    right: 20px;
+    font-size: 4rem;
+    opacity: 0.3;
+    font-family: serif;
+}
+
+.quote-text {
+    font-size: 1.2rem;
+    font-style: italic;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.quote-author {
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-align: right;
+    position: relative;
+    z-index: 1;
+}
+
+.quote-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.quote-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.quote-tag {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0.25rem 0.5rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+}
+
+/* Full Width Quote Cards */
+.quote-card-full-width {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 15px;
+    padding: 3rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+.quote-text-full {
+    font-size: 1.8rem;
+    font-style: italic;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+    line-height: 1.6;
+    text-align: center;
+    max-width: 100%;
+    word-wrap: break-word;
+}
+
+.quote-author-full {
+    font-weight: bold;
+    font-size: 1.4rem;
+    text-align: right;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 1.5rem;
+}
+
+.quote-meta-full {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-top: 2rem;
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.quote-tags-full {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.quote-tag-full {
+    background: rgba(255, 255, 255, 0.25);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Author Cards */
+.author-card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.author-card:hover {
+    transform: translateY(-5px);
+}
+
+.author-name {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.author-count {
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+}
+
+/* Tag Cards */
+.tag-card {
+    background: white;
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.tag-card:hover {
+    transform: translateY(-3px);
+    background: var(--primary-color);
+    color: white;
+}
+
+.tag-name {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.tag-count {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Health Status */
+.health-card {
+    background: white;
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+}
+
+.health-status {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.status-healthy {
+    color: var(--success-color);
+}
+
+.status-unhealthy {
+    color: var(--danger-color);
+}
+
+.health-info {
+    color: var(--secondary-color);
+}
+
+/* Loading States */
+.loading-overlay {
+    position: relative;
+}
+
+.loading-overlay::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .quote-card {
+        padding: 1.5rem;
+    }
+    
+    .quote-text {
+        font-size: 1.1rem;
+    }
+    
+    .quote-card::before,
+    .quote-card::after {
+        font-size: 3rem;
+    }
+    
+    .quote-card-full-width {
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .quote-text-full {
+        font-size: 1.4rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .quote-author-full {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }
+    
+    .quote-card-full-width::before,
+    .quote-card-full-width::after {
+        font-size: 4rem;
+    }
+    
+    .quote-tags-full {
+        justify-content: flex-start;
+    }
+    
+    .container {
+        padding: 0 15px;
+    }
+    
+    /* Фильтры на мобильных - вертикальное расположение */
+    .row.g-3.align-items-end .col-md-2,
+    .row.g-3.align-items-end .col-md-3 {
+        margin-bottom: 1rem;
+    }
+    
+    .row.g-3.align-items-end .col-md-3 .d-flex {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+/* Custom Button Styles */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Form Controls */
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Alert Styles */
+.alert {
+    border-radius: 10px;
+    border: none;
+    font-weight: 500;
+}
+
+/* Footer */
+footer {
+    margin-top: auto;
+}
+
+/* Author List Styles */
+.author-item {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.author-item .form-check-label {
+    cursor: pointer;
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+}
+
+.author-item .form-check-input {
+    margin-top: 0;
+    margin-right: 0.75rem;
+}
+
+.author-stats .badge {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.6rem;
+}
+
+.list-group-item {
+    border: 1px solid #dee2e6;
+    padding: 0.75rem 1rem;
+    transition: background-color 0.2s ease;
+}
+
+.list-group-item:hover {
+    background-color: #f8f9fa;
+}
+
+.list-group-item:first-child {
+    border-top-left-radius: 0.375rem;
+    border-top-right-radius: 0.375rem;
+}
+
+.list-group-item:last-child {
+    border-bottom-left-radius: 0.375rem;
+    border-bottom-right-radius: 0.375rem;
+}
+
+/* Sticky sidebar */
+.sticky-top {
+    background-color: #ffffff;
+    border-radius: 0.375rem;
+    padding: 1rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.sticky-top-1rem {
+    top: 1rem;
+}
+
+/* Tag List Styles */
+.tag-item {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.tag-item .form-check-label {
+    cursor: pointer;
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+}
+
+.tag-item .form-check-input {
+    margin-top: 0;
+    margin-right: 0.75rem;
+}
+
+.tag-stats .badge {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.6rem;
+}
+
+/* Selection containers with fixed height and scroll */
+.authors-selection-container,
+.tags-selection-container {
+    max-height: 200px; /* примерно 5 строк */
+    overflow-y: auto;
+    border: 1px solid #dee2e6;
+    border-radius: 0.375rem;
+    background-color: #ffffff;
+}
+
+.authors-selection-container .list-group-item,
+.tags-selection-container .list-group-item {
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+    padding: 0.5rem 1rem;
+}
+
+.authors-selection-container .list-group-item:first-child,
+.tags-selection-container .list-group-item:first-child {
+    border-top: none;
+}
+
+.authors-selection-container .list-group-item:last-child,
+.tags-selection-container .list-group-item:last-child {
+    border-bottom: none;
+}
+
+/* Custom scrollbar */
+.authors-selection-container::-webkit-scrollbar,
+.tags-selection-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.authors-selection-container::-webkit-scrollbar-track,
+.tags-selection-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.authors-selection-container::-webkit-scrollbar-thumb,
+.tags-selection-container::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.authors-selection-container::-webkit-scrollbar-thumb:hover,
+.tags-selection-container::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Responsive tag list */
+@media (max-width: 768px) {
+    .tag-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .tag-stats {
+        margin-top: 0.5rem;
+        align-self: flex-end;
+    }
+    
+    .authors-selection-container,
+    .tags-selection-container {
+        max-height: 150px; /* уменьшаем высоту на мобильных */
+    }
+}
